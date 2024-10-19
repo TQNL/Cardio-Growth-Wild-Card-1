@@ -1,9 +1,9 @@
-execute store result score @s tq_wild_card1_scale run attribute @s minecraft:scale get 100
-scoreboard players remove @s tq_wild_card1_scale 5
+execute store result score @s tq_wild_card1_scale run attribute @s minecraft:scale get 20
+execute if score @s tq_wild_card1_scale matches ..5 run return run scoreboard players reset @s tq_wild_card1_scale
+scoreboard players remove @s tq_wild_card1_scale 1
 
-execute summon area_effect_cloud store result entity @s Motion[1] int 0.01 run scoreboard players get @p tq_wild_card1_scale
-data merge entity @n[type=area_effect_cloud,distance=0.1] {Tags:['tq_wild_card1_scaler'],Particle:{type:"block",block_state:"minecraft:air"},WaitTime:1}
-
-function tq_wild1:shrink2 with entity @n[type=area_effect_cloud,distance=0.1]
+$execute store result storage tq_wild1:scaler "$(UUID)".modifier_add_value double 0.05 run scoreboard players get @s tq_wild_card1_scale
+$function tq_wild1:shrink2 with storage tq_wild1:scaler "$(UUID)"
 
 scoreboard players reset @s tq_wild_card1_scale
+# storage wont get reset to save on command lag (its laggy enough as is (pls mojang let us initialise macro function with scoreboards))
